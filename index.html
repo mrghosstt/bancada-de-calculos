@@ -2,112 +2,36 @@
 <html lang="pt-BR">
 <head>
 <meta charset="utf-8">
-<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
-<meta name="description" content="Calculadora de mecânica: polias, engrenagens, torque, rotação de corte, rosca, peso de material, cilindro hidráulico e conversor.">
-<style>body{margin:0}</style>
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Bancada de Cálculos: contas de mecânica</title>
+<meta name="description" content="Calculadoras de mecânica para oficina, usinagem, serralheria, obra e campo: polias, engrenagens, torque, rotação de corte, broca para rosca, peso de material e cilindro hidráulico.">
+<link rel="canonical" href="https://mrghosstt.github.io/bancada-de-calculos/">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="style.css">
 </head>
 <body>
-<title>Bancada de Cálculos</title>
-<meta name="claude:search" content="Calculadora de mecânica em português para oficina, usinagem, serralheria e campo: polias e correias, engrenagens, potência e torque, rotação de corte, broca para rosca, peso de peças, cilindro hidráulico e conversor de unidades.">
-<meta name="claude:viewport-fit-sides" content="cover">
-<style>
-/* layout: lista de ferramentas à esquerda, entradas e resultado à direita; no celular empilha */
-:root{--bg:#e9ecee;--panel:#fff;--fg:#17212b;--muted:#586674;--line:#c5cdd4;--accent:#f2b705;--on:#17212b;--plate:#17212b;--platefg:#f4f6f7;--platemuted:#a9b6c1}
-@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#10161c;--panel:#19222b;--fg:#e8edf1;--muted:#9dabb8;--line:#33424f;--plate:#05090d;color-scheme:dark}}
-:root[data-theme="dark"]{--bg:#10161c;--panel:#19222b;--fg:#e8edf1;--muted:#9dabb8;--line:#33424f;--plate:#05090d;color-scheme:dark}
-*{box-sizing:border-box}
-body{background:var(--bg);color:var(--fg);font:16px/1.5 system-ui,sans-serif;padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px));padding-block:24px}
-.wrap{max-width:920px;margin:auto}
-h1{font-size:1.8rem;margin:0;border-left:0}
-header p{margin:4px 0 20px;color:var(--muted)}
-.grid{display:grid;grid-template-columns:220px 1fr;gap:16px;align-items:start}
-nav{display:flex;flex-direction:column;gap:4px}
-nav a{color:var(--fg);text-decoration:none;padding:9px 12px;border:1px solid var(--line);background:var(--panel)}
-nav a[aria-current]{background:var(--accent);color:var(--on);border-color:var(--accent);font-weight:700}
-main{min-width:0;background:var(--panel);border:1px solid var(--line);padding:20px}
-h2{margin:0;font-size:1.3rem}
-.who{margin:2px 0 16px;color:var(--muted);font-size:.9rem}
-form{display:grid;grid-template-columns:repeat(auto-fill,minmax(190px,1fr));gap:12px}
-label{display:flex;flex-direction:column;justify-content:flex-end;gap:4px;font-size:.85rem;color:var(--muted)}
-input,select{font:inherit;width:100%;min-width:0;padding:8px 10px;background:var(--bg);color:var(--fg);border:1px solid var(--line)}
-:focus-visible{outline:3px solid var(--accent);outline-offset:1px}
-#out{margin-top:18px;background:var(--plate);color:var(--platefg);padding:16px;border-top:5px solid var(--accent)}
-.r{display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap;padding:4px 0}
-.r span{color:var(--platemuted)}
-.r b{font:700 1.35rem ui-monospace,Consolas,monospace;font-variant-numeric:tabular-nums}
-.f{font-size:.85rem;color:var(--muted);margin:14px 0 0}
-footer{margin-top:16px;font-size:.8rem;color:var(--muted)}
-@media(max-width:700px){.grid{grid-template-columns:1fr}nav{flex-direction:row;flex-wrap:wrap}nav a{font-size:.85rem;padding:6px 10px}}
-</style>
-<div class="wrap">
-<header><h1>Bancada de Cálculos</h1><p>Contas de mecânica para oficina, usinagem, serralheria, obra e campo.</p></header>
-<div class="grid"><nav id="nav"></nav><main><h2 id="t"></h2><p class="who" id="w"></p><form id="form"></form><div id="out" aria-live="polite"></div><p class="f" id="f"></p></main></div>
-<footer>Resultados teóricos para referência. Em içamento, pressão ou peças críticas, confira o catálogo do fabricante e um profissional habilitado.</footer>
-</div>
-<script>
-const PI=Math.PI;
-const n=(v,d=2)=>v.toLocaleString('pt-BR',{maximumFractionDigits:d});
-const F=(k,l,v)=>({k,l,v});
-const S=(k,l,o,v)=>({k,l,o,v:v||o[0]});
-const VC={'Aço baixo carbono':[28,180],'Aço inox':[15,110],'Alumínio':[90,400],'Latão':[60,250],'Ferro fundido':[20,120]};
-const RHO={'Aço carbono':7.85,'Aço inox':8.0,'Alumínio':2.7,'Latão':8.5,'Cobre':8.96,'Ferro fundido':7.2};
-const ROSCAS={M3:.5,M4:.7,M5:.8,M6:1,M8:1.25,M10:1.5,M12:1.75,M14:2,M16:2,M18:2.5,M20:2.5,M24:3};
-const CONV={'mm → polegada':x=>[x/25.4,'pol'],'polegada → mm':x=>[x*25.4,'mm'],'kgf·m → N·m':x=>[x*9.80665,'N·m'],'N·m → kgf·m':x=>[x/9.80665,'kgf·m'],'psi → bar':x=>[x*0.0689476,'bar'],'bar → psi':x=>[x/0.0689476,'psi'],'cv → kW':x=>[x*0.73549875,'kW'],'kW → cv':x=>[x/0.73549875,'cv'],'HP → cv':x=>[x*1.01387,'cv'],'kg → lb':x=>[x*2.2046226,'lb'],'hectare → m²':x=>[x*10000,'m²']};
-const C=[
-{id:'polias',nome:'Polias e correias',who:'Mecânicos, agricultores, marceneiros, manutenção',
- f:[F('n1','Rotação do motor (rpm)',1750),F('d1','Polia motora (mm)',100),F('d2','Polia movida (mm)',200),F('c','Distância entre centros (mm)',500)],
- r:v=>{if(v.c<=(v.d1+v.d2)/2)return'A distância entre centros precisa ser maior que a soma dos raios das polias.';
-  return[['Rotação da polia movida',n(v.n1*v.d1/v.d2,1)+' rpm'],['Comprimento da correia',n(2*v.c+PI*(v.d1+v.d2)/2+(v.d2-v.d1)**2/(4*v.c),0)+' mm'],['Velocidade da correia',n(PI*v.d1*v.n1/60000)+' m/s']]},
- h:'n₂ = n₁·D₁/D₂. L ≈ 2C + π(D₁+D₂)/2 + (D₂−D₁)²/4C. Use o diâmetro primitivo da polia.'},
-{id:'engrenagens',nome:'Engrenagens',who:'Projetistas, mecânicos, automação, robótica',
- f:[F('z1','Dentes da motora',20),F('z2','Dentes da movida',60),F('n1','Rotação de entrada (rpm)',1750),F('t1','Torque de entrada (N·m)',10),F('e','Rendimento (%)',95),F('m','Módulo (mm)',2)],
- r:v=>{if(!Number.isInteger(v.z1)||!Number.isInteger(v.z2))return'O número de dentes precisa ser inteiro.';if(v.e>100)return'O rendimento não pode passar de 100%.';const i=v.z2/v.z1;return[['Relação de transmissão',n(i,3)+' : 1'],['Rotação de saída',n(v.n1/i,1)+' rpm'],['Torque de saída',n(v.t1*i*v.e/100)+' N·m'],['Distância entre centros',n(v.m*(v.z1+v.z2)/2)+' mm']]},
- h:'i = Z₂/Z₁. T₂ = T₁·i·η. Entre centros = m(Z₁+Z₂)/2, para dentes retos externos sem correção.'},
-{id:'potencia',nome:'Potência e torque',who:'Mecânicos, eletricistas, agricultores',
- f:[F('p','Potência (cv)',5),F('n','Rotação (rpm)',1750)],
- r:v=>{const w=v.p*735.49875,t=w/(2*PI*v.n/60);return[['Torque',n(t)+' N·m'],['Torque',n(t/9.80665)+' kgf·m'],['Potência',n(w/1000)+' kW']]},
- h:'T = P / ω, com ω = 2πn/60. 1 cv = 735,5 W.'},
-{id:'corte',nome:'Rotação de corte',who:'Torneiros, fresadores, serralheiros',
- f:[S('mat','Material',Object.keys(VC)),S('fer','Ferramenta',['Aço rápido (HSS)','Metal duro']),F('d','Diâmetro da peça ou broca (mm)',20),F('av','Avanço (mm/volta)',0.1)],
- r:v=>{const vc=VC[v.mat][v.fer==='Metal duro'?1:0],r=vc*1000/(PI*v.d);return[['Velocidade de corte sugerida',n(vc)+' m/min'],['Rotação',n(r,0)+' rpm'],['Velocidade de avanço',n(r*v.av,0)+' mm/min']]},
- h:'n = 1000·Vc / (π·D). Vc são valores de partida; ajuste pelo catálogo da ferramenta, pela máquina e pela refrigeração.'},
-{id:'rosca',nome:'Broca para rosca',who:'Mecânicos, serralheiros, técnicos de manutenção',
- f:[S('r','Rosca métrica grossa',Object.keys(ROSCAS),'M8')],
- r:v=>{const d=+v.r.slice(1),p=ROSCAS[v.r];return[['Passo',n(p)+' mm'],['Broca antes do macho',n(d-p)+' mm']]},
- h:'Broca ≈ diâmetro nominal − passo. Use a broca comercial mais próxima.'},
-{id:'peso',nome:'Peso de material',who:'Serralheiros, soldadores, compradores, obra',
- f:[S('mat','Material',Object.keys(RHO)),S('fo','Formato',['Barra redonda','Barra quadrada','Chapa','Tubo redondo']),F('a','Diâmetro, lado ou largura (mm)',50),F('b','Espessura (chapa ou tubo, mm)',3),F('l','Comprimento (mm)',1000),F('q','Quantidade',1)],
- r:v=>{if(!Number.isInteger(v.q))return'A quantidade precisa ser um número inteiro.';let s;if(v.fo==='Barra redonda')s=PI*v.a**2/4;else if(v.fo==='Barra quadrada')s=v.a**2;else if(v.fo==='Chapa')s=v.a*v.b;else{if(2*v.b>=v.a)return'A espessura do tubo precisa ser menor que metade do diâmetro.';s=PI*(v.a**2-(v.a-2*v.b)**2)/4}
-  const kg=s*v.l*RHO[v.mat]/1e6;return[['Peso por peça',n(kg,3)+' kg'],['Peso total',n(kg*v.q,3)+' kg']]},
- h:'Peso = área da seção × comprimento × densidade.'},
-{id:'cilindro',nome:'Cilindro hidráulico',who:'Máquinas agrícolas, prensas, manutenção industrial',
- f:[F('d','Diâmetro do êmbolo (mm)',63),F('h','Diâmetro da haste (mm)',36),F('p','Pressão (bar)',150),F('q','Vazão da bomba (L/min)',20)],
- r:v=>{if(v.h>=v.d)return'A haste precisa ser menor que o êmbolo.';const a=PI*v.d**2/4,b=a-PI*v.h**2/4,k=v.p*0.1,s=v.q*1e6/60;
-  return[['Força no avanço',n(a*k/9806.65)+' tf'],['Força no retorno',n(b*k/9806.65)+' tf'],['Velocidade de avanço',n(s/a,0)+' mm/s'],['Velocidade de retorno',n(s/b,0)+' mm/s']]},
- h:'F = pressão × área. v = vazão / área. Valores sem perdas por atrito e vazamento.'},
-{id:'conversor',nome:'Conversor de unidades',who:'Qualquer profissão',
- f:[S('c','Conversão',Object.keys(CONV)),F('x','Valor',1)],
- r:v=>{const[y,u]=CONV[v.c](v.x);return[['Resultado',n(y,4)+' '+u]]},h:'Fatores padrão de conversão.'}
-];
-const $=id=>document.getElementById(id);
-const num=s=>{s=s.trim();if(s.includes(',')||/^-?[1-9]\d{0,2}(\.\d{3})+$/.test(s))s=s.replace(/\./g,'').replace(',','.');return s===''?NaN:Number(s)};
-let cur;
-C.forEach(c=>{const a=document.createElement('a');a.href='#'+c.id;a.textContent=c.nome;a.dataset.id=c.id;$('nav').append(a)});
-function calc(){
- const v={};let bad=false;
- cur.f.forEach(x=>{const e=$('i_'+x.k);if(x.o)v[x.k]=e.value;else{v[x.k]=num(e.value);if(!(v[x.k]>0)&&!(cur.id==='conversor'&&Number.isFinite(v[x.k])))bad=true}});
- const r=bad?'Preencha todos os campos com números maiores que zero.':cur.r(v);
- $('out').innerHTML=typeof r==='string'?r:r.map(([a,b])=>`<div class="r"><span>${a}</span><b>${b}</b></div>`).join('');
-}
-function show(){
- cur=C.find(c=>'#'+c.id===location.hash)||C[0];
- $('t').textContent=cur.nome;$('w').textContent='Útil para: '+cur.who;$('f').textContent=cur.h;
- $('form').innerHTML=cur.f.map(x=>`<label>${x.l}${x.o?`<select id="i_${x.k}">${x.o.map(o=>`<option${o===x.v?' selected':''}>${o}</option>`).join('')}</select>`:`<input id="i_${x.k}" inputmode="decimal" value="${String(x.v).replace('.',',')}">`}</label>`).join('');
- document.querySelectorAll('nav a').forEach(a=>a.dataset.id===cur.id?a.setAttribute('aria-current','page'):a.removeAttribute('aria-current'));
- calc();
-}
-$('form').addEventListener('input',calc);$('form').addEventListener('submit',e=>e.preventDefault());
-addEventListener('hashchange',show);show();
-</script>
+<header class="top">
+<div class="wrap bar"><a class="brand" href="index.html">Bancada <span>de Cálculos</span></a><a class="all" href="index.html">Todas as contas</a></div>
+<nav class="chips" aria-label="Calculadoras"><div class="wrap"><a href="polias-e-correias.html">Polias e correias</a><a href="engrenagens.html">Engrenagens</a><a href="potencia-e-torque.html">Potência e torque</a><a href="rotacao-de-corte.html">Rotação de corte</a><a href="broca-para-rosca.html">Broca para rosca</a><a href="peso-de-material.html">Peso de material</a><a href="cilindro-hidraulico.html">Cilindro hidráulico</a><a href="conversor-de-unidades.html">Conversor de unidades</a></div></nav>
+</header>
+<section class="hero"><div class="wrap">
+<p class="kicker">Oficina · Usinagem · Serralheria · Campo</p>
+<h1>Contas de mecânica, prontas em segundos</h1>
+<p>Escolha a calculadora, preencha os dados e veja o resultado na hora. Feita para mecânicos, torneiros, serralheiros, agricultores e quem precisa dessas contas no dia a dia.</p>
+</div></section>
+<main class="wrap"><ul class="cats">
+<li class="cat"><a href="polias-e-correias.html"><span class="grupo">Transmissão</span><h2>Polias e correias</h2><p>Rotação da polia movida, comprimento da correia e velocidade da correia.</p><span class="go">Abrir calculadora →</span></a></li>
+<li class="cat"><a href="engrenagens.html"><span class="grupo">Transmissão</span><h2>Engrenagens</h2><p>Relação de transmissão, rotação e torque de saída, distância entre centros.</p><span class="go">Abrir calculadora →</span></a></li>
+<li class="cat"><a href="potencia-e-torque.html"><span class="grupo">Transmissão</span><h2>Potência e torque</h2><p>Converta potência em torque, em N·m e kgf·m, e em kW.</p><span class="go">Abrir calculadora →</span></a></li>
+<li class="cat"><a href="rotacao-de-corte.html"><span class="grupo">Usinagem</span><h2>Rotação de corte</h2><p>Rotação e avanço para torneamento, fresamento e furação, por material.</p><span class="go">Abrir calculadora →</span></a></li>
+<li class="cat"><a href="broca-para-rosca.html"><span class="grupo">Usinagem</span><h2>Broca para rosca</h2><p>Diâmetro da broca antes de cortar rosca métrica com macho.</p><span class="go">Abrir calculadora →</span></a></li>
+<li class="cat"><a href="peso-de-material.html"><span class="grupo">Materiais</span><h2>Peso de material</h2><p>Peso de barras, chapas e tubos de aço, inox, alumínio, latão e cobre.</p><span class="go">Abrir calculadora →</span></a></li>
+<li class="cat"><a href="cilindro-hidraulico.html"><span class="grupo">Hidráulica</span><h2>Cilindro hidráulico</h2><p>Força e velocidade de avanço e retorno a partir de pressão e vazão.</p><span class="go">Abrir calculadora →</span></a></li>
+<li class="cat"><a href="conversor-de-unidades.html"><span class="grupo">Unidades</span><h2>Conversor de unidades</h2><p>Milímetro e polegada, torque, pressão, potência, massa e área.</p><span class="go">Abrir calculadora →</span></a></li>
+</ul></main>
+<footer class="foot"><div class="wrap">Resultados teóricos para referência. Em içamento, pressão ou peças críticas, confira o catálogo do fabricante e um profissional habilitado.</div></footer>
+<script src="calc.js"></script>
 </body>
 </html>

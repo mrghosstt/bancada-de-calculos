@@ -1,0 +1,36 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Calculadora de potência e torque | Bancada de Cálculos</title>
+<meta name="description" content="Converta potência em torque para o eixo de um motor ou de uma máquina, em N·m e kgf·m, e veja a potência em kW.">
+<link rel="canonical" href="https://mrghosstt.github.io/bancada-de-calculos/potencia-e-torque.html">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="style.css">
+</head>
+<body data-calc="potencia">
+<header class="top">
+<div class="wrap bar"><a class="brand" href="index.html">Bancada <span>de Cálculos</span></a><a class="all" href="index.html">Todas as contas</a></div>
+<nav class="chips" aria-label="Calculadoras"><div class="wrap"><a href="polias-e-correias.html">Polias e correias</a><a href="engrenagens.html">Engrenagens</a><a href="potencia-e-torque.html" aria-current="page">Potência e torque</a><a href="rotacao-de-corte.html">Rotação de corte</a><a href="broca-para-rosca.html">Broca para rosca</a><a href="peso-de-material.html">Peso de material</a><a href="cilindro-hidraulico.html">Cilindro hidráulico</a><a href="conversor-de-unidades.html">Conversor de unidades</a></div></nav>
+</header>
+<main class="wrap page">
+<p class="crumb"><a href="index.html">Início</a> / Potência e torque</p>
+<h1>Calculadora de potência e torque</h1>
+<p class="lead">Converta potência em torque para o eixo de um motor ou de uma máquina, em N·m e kgf·m, e veja a potência em kW.</p>
+<div class="calc">
+  <form id="form" class="fields" aria-label="Dados para o cálculo"></form>
+  <section class="result" aria-live="polite"><p class="label">Resultado</p><div id="out"></div></section>
+</div>
+<div class="explain">
+  <section><h2>Como é calculado</h2><p>Torque: T = P / ω, com ω = 2πn / 60. Conversões: 1 cv = 735,5 W e 1 kgf·m = 9,80665 N·m.</p></section>
+  <section><h2>Exemplo</h2><p>Motor de 10 cv a 3500 rpm: cerca de 20,07 N·m de torque (2,05 kgf·m) e 7,35 kW.</p></section>
+  <section><h2>Cuidados</h2><p>É um cálculo teórico. A potência real na ponta do eixo depende do rendimento do motor e das perdas da transmissão.</p></section>
+</div>
+</main>
+<footer class="foot"><div class="wrap">Resultados teóricos para referência. Em içamento, pressão ou peças críticas, confira o catálogo do fabricante e um profissional habilitado.</div></footer>
+<script src="calc.js"></script>
+</body>
+</html>

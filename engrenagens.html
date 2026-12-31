@@ -1,0 +1,36 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Calculadora de engrenagens | Bancada de Cálculos</title>
+<meta name="description" content="Calcule a relação de transmissão, a rotação e o torque de saída, e a distância entre centros de um par de engrenagens.">
+<link rel="canonical" href="https://mrghosstt.github.io/bancada-de-calculos/engrenagens.html">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="style.css">
+</head>
+<body data-calc="engrenagens">
+<header class="top">
+<div class="wrap bar"><a class="brand" href="index.html">Bancada <span>de Cálculos</span></a><a class="all" href="index.html">Todas as contas</a></div>
+<nav class="chips" aria-label="Calculadoras"><div class="wrap"><a href="polias-e-correias.html">Polias e correias</a><a href="engrenagens.html" aria-current="page">Engrenagens</a><a href="potencia-e-torque.html">Potência e torque</a><a href="rotacao-de-corte.html">Rotação de corte</a><a href="broca-para-rosca.html">Broca para rosca</a><a href="peso-de-material.html">Peso de material</a><a href="cilindro-hidraulico.html">Cilindro hidráulico</a><a href="conversor-de-unidades.html">Conversor de unidades</a></div></nav>
+</header>
+<main class="wrap page">
+<p class="crumb"><a href="index.html">Início</a> / Engrenagens</p>
+<h1>Calculadora de engrenagens</h1>
+<p class="lead">Calcule a relação de transmissão, a rotação e o torque de saída, e a distância entre centros de um par de engrenagens.</p>
+<div class="calc">
+  <form id="form" class="fields" aria-label="Dados para o cálculo"></form>
+  <section class="result" aria-live="polite"><p class="label">Resultado</p><div id="out"></div></section>
+</div>
+<div class="explain">
+  <section><h2>Como é calculado</h2><p>Relação: i = Z₂ / Z₁. Rotação de saída: n₁ / i. Torque de saída: T₁ · i · η. Distância entre centros: m · (Z₁ + Z₂) / 2.</p></section>
+  <section><h2>Exemplo</h2><p>18 dentes na motora e 54 na movida, módulo 3, entrada de 900 rpm e 20 N·m, com 100% de rendimento: relação 3:1, saída de 300 rpm e 60 N·m.</p></section>
+  <section><h2>Cuidados</h2><p>Vale para dentes retos externos sem correção. Engrenagens helicoidais, cônicas ou com deslocamento de perfil usam outras fórmulas.</p></section>
+</div>
+</main>
+<footer class="foot"><div class="wrap">Resultados teóricos para referência. Em içamento, pressão ou peças críticas, confira o catálogo do fabricante e um profissional habilitado.</div></footer>
+<script src="calc.js"></script>
+</body>
+</html>

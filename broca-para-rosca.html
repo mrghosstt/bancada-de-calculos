@@ -1,0 +1,36 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Calculadora de broca para rosca | Bancada de Cálculos</title>
+<meta name="description" content="Descubra o diâmetro da broca que abre o furo antes de cortar uma rosca métrica com macho.">
+<link rel="canonical" href="https://mrghosstt.github.io/bancada-de-calculos/broca-para-rosca.html">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="style.css">
+</head>
+<body data-calc="rosca">
+<header class="top">
+<div class="wrap bar"><a class="brand" href="index.html">Bancada <span>de Cálculos</span></a><a class="all" href="index.html">Todas as contas</a></div>
+<nav class="chips" aria-label="Calculadoras"><div class="wrap"><a href="polias-e-correias.html">Polias e correias</a><a href="engrenagens.html">Engrenagens</a><a href="potencia-e-torque.html">Potência e torque</a><a href="rotacao-de-corte.html">Rotação de corte</a><a href="broca-para-rosca.html" aria-current="page">Broca para rosca</a><a href="peso-de-material.html">Peso de material</a><a href="cilindro-hidraulico.html">Cilindro hidráulico</a><a href="conversor-de-unidades.html">Conversor de unidades</a></div></nav>
+</header>
+<main class="wrap page">
+<p class="crumb"><a href="index.html">Início</a> / Broca para rosca</p>
+<h1>Calculadora de broca para rosca</h1>
+<p class="lead">Descubra o diâmetro da broca que abre o furo antes de cortar uma rosca métrica com macho.</p>
+<div class="calc">
+  <form id="form" class="fields" aria-label="Dados para o cálculo"></form>
+  <section class="result" aria-live="polite"><p class="label">Resultado</p><div id="out"></div></section>
+</div>
+<div class="explain">
+  <section><h2>Como é calculado</h2><p>Broca ≈ diâmetro nominal − passo. Por exemplo, M8 tem passo de 1,25 mm, então a broca fica perto de 6,75 mm.</p></section>
+  <section><h2>Exemplo</h2><p>Rosca M8: broca de 6,75 mm. Na prática, use a broca comercial mais próxima, que é a de 6,8 mm.</p></section>
+  <section><h2>Cuidados</h2><p>Em aço, uma broca um pouco maior reduz o esforço do macho. Confira também a tabela do fabricante do macho.</p></section>
+</div>
+</main>
+<footer class="foot"><div class="wrap">Resultados teóricos para referência. Em içamento, pressão ou peças críticas, confira o catálogo do fabricante e um profissional habilitado.</div></footer>
+<script src="calc.js"></script>
+</body>
+</html>

@@ -1,0 +1,36 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Conversor de unidades para oficina | Bancada de Cálculos</title>
+<meta name="description" content="Converta milímetros e polegadas, torque, pressão, potência, massa e área, sem precisar lembrar os fatores.">
+<link rel="canonical" href="https://mrghosstt.github.io/bancada-de-calculos/conversor-de-unidades.html">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="style.css">
+</head>
+<body data-calc="conversor">
+<header class="top">
+<div class="wrap bar"><a class="brand" href="index.html">Bancada <span>de Cálculos</span></a><a class="all" href="index.html">Todas as contas</a></div>
+<nav class="chips" aria-label="Calculadoras"><div class="wrap"><a href="polias-e-correias.html">Polias e correias</a><a href="engrenagens.html">Engrenagens</a><a href="potencia-e-torque.html">Potência e torque</a><a href="rotacao-de-corte.html">Rotação de corte</a><a href="broca-para-rosca.html">Broca para rosca</a><a href="peso-de-material.html">Peso de material</a><a href="cilindro-hidraulico.html">Cilindro hidráulico</a><a href="conversor-de-unidades.html" aria-current="page">Conversor de unidades</a></div></nav>
+</header>
+<main class="wrap page">
+<p class="crumb"><a href="index.html">Início</a> / Conversor de unidades</p>
+<h1>Conversor de unidades para oficina</h1>
+<p class="lead">Converta milímetros e polegadas, torque, pressão, potência, massa e área, sem precisar lembrar os fatores.</p>
+<div class="calc">
+  <form id="form" class="fields" aria-label="Dados para o cálculo"></form>
+  <section class="result" aria-live="polite"><p class="label">Resultado</p><div id="out"></div></section>
+</div>
+<div class="explain">
+  <section><h2>Como é calculado</h2><p>Fatores padrão: 1 polegada = 25,4 mm; 1 kgf·m = 9,80665 N·m; 1 bar = 14,5038 psi; 1 cv = 0,73549875 kW; 1 kg = 2,2046 lb; 1 hectare = 10.000 m².</p></section>
+  <section><h2>Exemplo</h2><p>10 kgf·m equivalem a 98,0665 N·m.</p></section>
+  <section><h2>Cuidados</h2><p>Use o mesmo sistema nas duas pontas de uma conta. Aqui, HP é tratado como cv métrico (1 HP = 1,01387 cv).</p></section>
+</div>
+</main>
+<footer class="foot"><div class="wrap">Resultados teóricos para referência. Em içamento, pressão ou peças críticas, confira o catálogo do fabricante e um profissional habilitado.</div></footer>
+<script src="calc.js"></script>
+</body>
+</html>
